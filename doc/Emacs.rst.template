@@ -230,7 +230,7 @@ At least based on our (Emacs and French keyboard) **base** settings (i.e. the on
 
 - ``M-D_ARROW`` / ``M-U__ARROW``: scroll down / up in the current buffer
 - ``M-R_ARROW`` / ``M-L_ARROW``: go to next / previous buffer
-- ``M-q``: fill current paragraph (reformat / wordwrap it), i.e. applies ``fill-paragraph``
+- ``M-q``: fill current paragraph (wordwrap it), i.e. applies ``fill-paragraph``
 - ``M-m``: jump to first non-whitespace in the current line
 - ``M-x`` will allow to enter / select commands from the minibuffer (see our `useful commands`_ section below)
 - ``C-o`` or ``F8``: perform whitespace cleanup (now a built-in package)
@@ -274,6 +274,11 @@ Frequent Actions
 
 - to perform **replacements based on regular expressions**: ``M-x replace-regexp RET regexp RET newstring RET``, with `this REGEXP syntax <https://www.gnu.org/software/emacs/manual/html_node/emacs/Regexps.html>`_ (`more information <https://www.gnu.org/software/emacs/manual/html_node/emacs/Regexp-Replace.html>`_); for example, to remove, in each line, all characters from the first comma: ``M-x replace-regexp RET ,.* RET , RET``
 
+- to reformat (re-indent) a JSON buffer:
+
+  - if wanting to keep the order of the keys: ``M-x json-pretty-print-buffer``
+  - otherwise, ``M-x json-pretty-print-buffer-ordered`` will order them alphabetically
+
 - to open a file that is very **large and/or difficult** to parse/display: ``M-x find-file-literally``
 
 - to **describe**:
@@ -299,7 +304,7 @@ Other **useful commands** to trigger, possibly explicitly with ``M-x``:
 - ``kill-rectangle`` (operates on a previous selection)
 - ``indent-region`` (``C-M-\`` difficult on French keyboards); see also ``indent-rigidly`` above
 - ``eval-expression`` prompts in the minibuffer for the (ELISP) expression to evaluate, whose result is briefly displayed there, and recorded in the ``*Messages*`` buffer (see this `complete guide about ELISP evaluation <http://xahlee.info/emacs/emacs/elisp_eval_lisp_code.html>`_)
-- ``untabify``: to replace tabulations with spaces, depending on the current ``tab-width`` settings; operates only a selection, so generally the whole current buffer has to be selected beforehand (see also `this section <#managing-indentation>`_)
+- ``tabify`` / ``untabify``: to replace spaces with tabulations (useful for makefiles) / tabulations with spaces (useful for mostly all other files), depending on the current ``tab-width`` settings; note that they operate only on any current selection, so generally the whole current buffer has to be selected beforehand (see also `this section <#managing-indentation>`_)
 
 See also our `Performing a Merge with Emacs <VCS.html#performing-a-merge-with-emacs>`_ section.
 
